@@ -210,6 +210,77 @@ nav .on .pl{background:var(--acs);padding:4px 26px}
 #mUp .opt{justify-content:flex-start;gap:16px;font-size:16px;padding:17px 16px}
 .fd{width:34px;height:34px;border-radius:50%;margin-right:-6px;color:var(--tx2)}
 .fd:hover{background:var(--bg);color:var(--tx)}
+
+/* ===== v7: kiçik önizləmə, sevimlilər, seçim, köçürmə, yükləmə ekranı ===== */
+.th{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.th img.lq{opacity:1;filter:blur(9px);transform:scale(1.14);transition:opacity .5s}
+.th img.hq:not(.on){opacity:0}
+.th.full img.lq{opacity:0}
+.th .ck{position:absolute;left:7px;top:7px;width:24px;height:24px;border-radius:50%;border:2px solid #fff;background:#0004;color:#fff;display:none;align-items:center;justify-content:center;z-index:3;transition:background .2s,border-color .2s}
+body.sel .th .ck{display:flex}
+.th.pk .ck{background:var(--ac);border-color:var(--ac)}
+.th.pk{background:var(--acs)}
+.th.pk img{transform:scale(.84)!important;border-radius:10px}
+.th .hb{position:absolute;right:6px;bottom:6px;width:32px;height:32px;border-radius:50%;background:#0004;color:#fff;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:3;display:none;transition:transform .2s var(--ez)}
+.th.fv .hb{display:flex;color:#ff3b5c}
+.th.fv .hb svg{fill:currentColor;animation:hbp .45s var(--ez)}
+.th .hb:hover{transform:scale(1.14)}
+@media(hover:hover){.th:hover .hb{display:flex}}
+body.sel .th .hb{display:none}
+@keyframes hbp{0%{transform:scale(.4)}60%{transform:scale(1.25)}100%{transform:none}}
+#bSel.on{background:var(--acs);color:var(--ac)}
+body.sel #fab{transform:translateY(130px) scale(.8);opacity:0;pointer-events:none}
+.fvc{background:linear-gradient(150deg,var(--bg2) 45%,#ff3b5c26)!important}
+.fvc .ico{color:#ff3b5c}.fvc .ico svg,.fvc .wm svg{fill:currentColor}
+.fvc .wm{color:#ff3b5c}
+#sbar{position:fixed;left:0;right:0;margin:0 auto;width:max-content;max-width:calc(100% - 20px);bottom:calc(98px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:2px;padding:6px 8px;border-radius:32px;background:var(--tx);color:var(--bg);box-shadow:var(--sh);z-index:9;transform:translateY(30px) scale(.95);opacity:0;visibility:hidden;transition:all .35s var(--ez)}
+#sbar.show{transform:none;opacity:1;visibility:visible}
+#sbar .ib:hover{background:#8883}
+#sbar b{min-width:30px;text-align:center;font-weight:500;padding:0 4px}
+#sbar .sb{padding:0 15px;height:42px;border-radius:21px;font-size:14px;font-weight:500;margin-left:4px}
+#sbar .sb.p{background:var(--ac);color:#fff}
+#sbar button:disabled{opacity:.35;pointer-events:none}
+@media(max-width:520px){#sbar .sb span{display:none}#sbar .sb{padding:0;width:42px;margin-left:2px}}
+@media(min-width:800px){#sbar{bottom:28px}}
+.crumb .hr{color:#ff3b5c;display:flex}.crumb .hr svg{fill:currentColor}
+#vbody{touch-action:manipulation}
+#vbody .vlq{width:100%;height:100%;object-fit:contain;filter:blur(10px);transform:scale(1.03);opacity:.85}
+#vbody .vs{position:absolute;left:50%;top:50%;margin:-13px 0 0 -13px;border-color:#ffffff40;border-top-color:#fff}
+#bH.on{color:#ff3b5c}#bH.on svg{fill:currentColor}
+#hp{position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px 0 0 -60px;color:#ff3b5c;pointer-events:none;opacity:0;z-index:5}
+#hp svg{width:100%;height:100%;fill:currentColor;filter:drop-shadow(0 6px 20px #0008)}
+#hp.go{animation:hp .8s var(--ez)}
+@keyframes hp{0%{transform:scale(.3);opacity:0}25%{transform:scale(1.15);opacity:1}60%{transform:scale(1);opacity:1}100%{transform:scale(1.1);opacity:0}}
+/* yükləmə / köçürmə ekranı */
+.tkb{max-width:480px}
+.tkh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tkh small{color:var(--tx2);font-size:13px;display:block;margin-top:2px}
+.tkbar{height:7px;border-radius:7px;background:var(--bd);overflow:hidden}
+.tkbar i{display:block;height:100%;width:0;border-radius:7px;background:linear-gradient(90deg,#ffa63d,var(--ac),#ffa63d);background-size:200% 100%;animation:sh 1.2s linear infinite reverse;transition:width .35s var(--ez)}
+#tkL{max-height:44vh;overflow:auto;display:flex;flex-direction:column;gap:6px;margin:4px -6px 0;padding:0 6px}
+.ti{display:flex;align-items:center;gap:12px;padding:8px;border-radius:16px;background:var(--bg2);animation:up .35s var(--ez) both;transition:background .3s,opacity .3s}
+.ti .tt{width:46px;height:46px;border-radius:11px;background:var(--bd);overflow:hidden;flex:none;display:flex;align-items:center;justify-content:center;color:var(--tx2)}
+.ti .tt img{width:100%;height:100%;object-fit:cover;animation:pop .4s var(--ez)}
+.ti .tm{flex:1;min-width:0}
+.ti .tn{font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ti .ts{font-size:12px;color:var(--tx2);margin:2px 0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ti .tp{height:4px;border-radius:4px;background:var(--bd);overflow:hidden}
+.ti .tp i{display:block;height:100%;width:0;background:var(--ac);border-radius:4px;transition:width .3s}
+.ti.ind .tp i{width:35%!important;animation:ldb 1.2s ease-in-out infinite}
+.ti .tc{width:28px;height:28px;flex:none;display:flex;align-items:center;justify-content:center}
+.ti .tc .spin{width:20px;height:20px;border-width:2.5px}
+.ti .dot{width:8px;height:8px;border-radius:50%;background:var(--bd)}
+.ti.w{opacity:.65}
+.ti.r{background:var(--acs)}
+.ti.d .tp i{background:#2e9e5b}.ti.d .tc{color:#2e9e5b}
+.ti.e{background:#e5393522}.ti.e .tp i{background:#e53935}.ti.e .tc{color:#e53935}
+.ti.d .tc svg path,.ti.e .tc svg path{stroke-dasharray:30;stroke-dashoffset:30;animation:dr .5s .05s forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+#tkNo{display:none}
+#tkPill{position:fixed;top:calc(72px + env(safe-area-inset-top));left:50%;transform:translate(-50%,-20px);z-index:45;padding:7px 16px 7px 8px;border-radius:30px;background:var(--tx);color:var(--bg);box-shadow:var(--sh);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s,transform .35s var(--ez);font-size:14px;font-weight:500}
+#tkPill.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+#tkPill .rg{width:28px;height:28px;border-radius:50%;background:conic-gradient(var(--ac) calc(var(--p,0)*1%),#8885 0);display:flex;align-items:center;justify-content:center}
+#tkPill .rg::after{content:'';width:20px;height:20px;border-radius:50%;background:var(--tx)}
 </style>
 </head>
 <body>
@@ -224,7 +295,7 @@ nav .on .pl{background:var(--acs);padding:4px 26px}
   <button class="ib" id="bTheme"></button>
   <button class="ib av" id="usr">?</button>
 </header>
-<div id="bar" class="hide"><div id="chips"></div><button class="ib" id="bSort"></button><button class="ib" id="bSize"></button></div>
+<div id="bar" class="hide"><div id="chips"></div><button class="ib" id="bSort"></button><button class="ib" id="bSize"></button><button class="ib" id="bSel" title="Seç"></button></div>
 <div class="app">
   <nav>
     <button id="nPh" class="on"><span class="pl"><i data-i="img"></i></span><span>Fotoşəkillər</span></button>
@@ -242,15 +313,31 @@ nav .on .pl{background:var(--acs);padding:4px 26px}
 <div class="modal" id="mUp"><div class="box"><h3>Yüklə</h3><button class="opt" id="oG"><i data-i="img"></i>Qalereyadan seç</button><button class="opt" id="oF"><i data-i="file"></i>Fayllardan seç</button></div></div>
 <div class="modal" id="mSort"><div class="box"><h3>Sırala</h3><div id="sopts"></div></div></div>
 
+
+<div class="modal" id="mMove"><div class="box"><h3 id="mvT">Köçür</h3><div id="mvL" style="max-height:52vh;overflow:auto"></div></div></div>
+<div class="modal" id="tk"><div class="box tkb">
+  <div class="tkh"><div><h3 id="tkT">Yüklənir</h3><small id="tkS"></small></div><button class="ib" id="tkMin" title="Arxa planda davam et"></button></div>
+  <div class="tkbar"><i id="tkB"></i></div>
+  <div id="tkL"></div>
+  <div class="row"><button id="tkNo">Bağla</button><button class="p" id="tkOk" disabled>Davam edir...</button></div>
+</div></div>
+<button id="tkPill"><span style="display:flex;align-items:center;gap:10px"><span class="rg"></span><span id="tkPt"></span></span></button>
+<div id="sbar">
+  <button class="ib" id="sX" title="Ləğv et"></button><b id="sN">0</b>
+  <button class="ib" id="sAll" title="Hamısını seç"></button>
+  <button class="ib" id="sFav" title="Sevimli"></button>
+  <button class="sb" id="sCp" title="Kopyala"></button>
+  <button class="sb p" id="sMv" title="Köçür"></button>
+</div>
 <div id="viewer">
   <div id="vmain">
     <div id="vtop">
       <button class="ib" id="bC"></button><span id="cnt"></span>
-      <button class="ib" id="bI"></button><button class="ib" id="bD"></button><button class="ib" id="bX"></button>
+      <button class="ib" id="bH" title="Sevimli"></button><button class="ib" id="bI"></button><button class="ib" id="bD"></button><button class="ib" id="bX"></button>
     </div>
     <button class="nv" id="bPrev" style="left:16px"></button>
     <button class="nv" id="bNext" style="right:16px"></button>
-    <div id="cap"></div>
+    <div id="cap"></div><div id="hp"></div>
     <div id="vbody"></div>
     <div id="info"></div>
   </div>
@@ -306,7 +393,13 @@ file:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/>',
 play:'<path d="M8 5.5l10 6.5-10 6.5z"/>',
 sort:'<path d="M4 7h10M4 12h7M4 17h4M18 6v12M18 18l-3-3M18 18l3-3"/>',
 grid:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',
-check:'<path d="M5 12.5l4.5 4.5L19 7"/>'
+check:'<path d="M5 12.5l4.5 4.5L19 7"/>',
+heart:'<path d="M12 21s-7.5-4.6-9.3-9.4C1.5 8.2 3.6 5 6.8 5c2 0 3.6 1.1 5.2 3 1.6-1.9 3.2-3 5.2-3 3.2 0 5.3 3.2 4.1 6.6C19.5 16.4 12 21 12 21z"/>',
+copy:'<rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M5 15.5V6a1 1 0 011-1h9.5"/>',
+move:'<path d="M4 12h13M13 7l5 5-5 5"/>',
+sel:'<circle cx="12" cy="12" r="8.5"/><path d="M8 12.5l3 3 5-6"/>',
+x:'<path d="M6 6l12 12M18 6L6 18"/>',
+down:'<path d="M6 9l6 6 6-6"/>'
 };
 const ic=(n,s=24)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`;
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=ic(e.dataset.i,+e.dataset.s||24));
@@ -323,7 +416,7 @@ async function loadLibs(){
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2600)}
 function ask(id){return new Promise(r=>{$(id).classList.add('show');$(id)._r=r})}
 function close(id,v){$(id).classList.remove('show');$(id)._r&&$(id)._r(v)}
-['mFolder','mPass','mSort','mUp'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target===$(id))close(id,false)}));
+['mFolder','mPass','mSort','mUp','mMove'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target===$(id))close(id,false)}));
 function sha256js(m){
  const K=[],H=[];for(let p=2,n=0;n<64;p++){let ok=1;for(let d=2;d*d<=p;d++)if(p%d==0){ok=0;break}if(ok){if(n<8)H[n]=(Math.pow(p,.5)%1)*4294967296|0;K[n++]=(Math.pow(p,1/3)%1)*4294967296|0}}
  const b=new TextEncoder().encode(m),l=b.length,nb=((l+9+63)>>6)<<6,buf=new Uint8Array(nb);buf.set(b);buf[l]=128;
@@ -401,14 +494,15 @@ function render(){
   $('nPh').classList.toggle('on',view==='photos');
   $('nFo').classList.toggle('on',view==='folders');
   {const nf=view==='folders'&&!cur;$('fab').innerHTML=ic(nf?'plus':'up',26)+'<span class="fl">'+(nf?'Yeni qovluq':'Yüklə')+'</span>'}
+  {const cx=view+'|'+(cur?(cur===FAV?'fav':cur.nodeId):'');if(cx!==render.cx){render.cx=cx;if(selMode)setSel(false)}}
   const c=$('content');c.classList.remove('fx');c.innerHTML='';c.scrollTop=0;
   const inFolders=view==='folders'&&!cur;
   $('bar').classList.toggle('hide',inFolders);
   if(inFolders)renderFolders(c);
   else{
     if(cur){const b=document.createElement('div');b.className='crumb';
-      b.innerHTML=`<button class="ib" id="bk">${ic('back')}</button><span>${cur.name}</span>${locks[cur.name]?`<span style="color:var(--tx2);display:flex">${ic('lock',18)}</span>`:''}`;
-      c.appendChild(b);b.querySelector('#bk').onclick=()=>{cur=null;render()};b.insertAdjacentHTML('beforeend',`<button class="ib" id="kd" style="margin-left:auto">${ic('trash',21)}</button>`);b.querySelector('#kd').onclick=()=>delFolder(cur)}
+      b.innerHTML=`<button class="ib" id="bk">${ic('back')}</button><span style="display:flex;align-items:center;gap:8px">${cur===FAV?`<i class="hr">${ic('heart',20)}</i>`:''}${cur.name}</span>${locks[cur.name]?`<span style="color:var(--tx2);display:flex">${ic('lock',18)}</span>`:''}`;
+      c.appendChild(b);b.querySelector('#bk').onclick=()=>{cur=null;render()};if(cur!==FAV)b.insertAdjacentHTML('beforeend',`<button class="ib" id="kd" style="margin-left:auto">${ic('trash',21)}</button>`);const kd=b.querySelector('#kd');if(kd)kd.onclick=()=>delFolder(cur)}
     renderFiles(c);
   }
   void c.offsetWidth;c.classList.add('fx');
@@ -418,17 +512,22 @@ function renderFolders(c){
   if(quota){const pc=Math.min(100,quota.u/quota.t*100);
     c.insertAdjacentHTML('beforeend',`<div class="quota"><div class="t"><b>${fmtSize(quota.u)} istifadə olunub</b><span>${fmtSize(quota.t)}</span></div><div class="qb"><i></i></div></div>`);
     requestAnimationFrame(()=>requestAnimationFrame(()=>{const e=c.querySelector('.qb i');if(e)e.style.width=Math.max(pc,1.5)+'%'}))}
-  if(!fs.length){c.insertAdjacentHTML('beforeend',`<div class="empty"><div class="ico">${ic('folder',40)}</div>Hələ qovluq yoxdur.<br>Yenisini yaratmaq üçün + düyməsinə bas.</div>`);return}
   const g=document.createElement('div');g.className='fg';
+  const favN=allFiles().filter(isFav).length;
+  const fv=document.createElement('div');fv.className='fc fvc';
+  fv.innerHTML=`<span class="wm">${ic('heart',130)}</span><div class="r"><span class="ico">${ic('heart',24)}</span></div><div class="n">${FAV.name}<small>${favN} fayl</small></div>`;
+  fv.onclick=()=>{cur=FAV;filter='all';render()};g.appendChild(fv);
   fs.forEach((f,i)=>{
-    const d=document.createElement('div');d.className='fc';d.style.animationDelay=(i*50)+'ms';
+    const d=document.createElement('div');d.className='fc';d.style.animationDelay=((i+1)*50)+'ms';
     const n=f.children.filter(x=>!x.directory&&!gone.has(x.nodeId)).length;
     d.innerHTML=`<span class="wm">${ic('folder',130)}</span><div class="r"><span class="ico">${ic('folder',24)}</span><span style="display:flex;align-items:center;gap:2px;color:var(--tx2)">${locks[f.name]?ic('lock',19):''}<button class="fd" title="Sil">${ic('trash',19)}</button></span></div><div class="n">${f.name}<small>${locks[f.name]?'Qorunur':n+' fayl'}</small></div>`;
     d.querySelector('.fd').onclick=e=>{e.stopPropagation();delFolder(f)};d.onclick=()=>openFolder(f);g.appendChild(d);
   });
   c.appendChild(g);
+  if(!fs.length)c.insertAdjacentHTML('beforeend',`<div class="empty" style="padding-top:50px">Başqa qovluq yoxdur.<br>Yenisini yaratmaq üçün + düyməsinə bas.</div>`);
 }
 async function delFolder(f){
+  if(f===FAV)return;
   if(locks[f.name]){
     $('pIn').value='';$('pTitle').textContent='Silmək üçün şifrəni yaz';
     const ok=await ask('mPass');$('pTitle').textContent='Qovluq şifrəlidir';
@@ -453,12 +552,18 @@ async function openFolder(f){
   }
   cur=f;filter='all';render();
 }
+function allFiles(){
+  const out=root.children.filter(x=>!x.directory&&!gone.has(x.nodeId));
+  folders().filter(f=>!locks[f.name]||unlocked.has(f.name)).forEach(f=>out.push(...f.children.filter(x=>!x.directory&&!gone.has(x.nodeId))));
+  return out;
+}
 function baseFiles(){
-  let list=[];
-  if(cur)list=cur.children.filter(x=>!x.directory&&!gone.has(x.nodeId));
-  else{list=root.children.filter(x=>!x.directory&&!gone.has(x.nodeId));
-    folders().filter(f=>!locks[f.name]).forEach(f=>list.push(...f.children.filter(x=>!x.directory&&!gone.has(x.nodeId))))}
   const q=$('search').value.toLowerCase();
+  let list=[];
+  if(cur===FAV)list=allFiles().filter(isFav);
+  else if(cur)list=cur.children.filter(x=>!x.directory&&!gone.has(x.nodeId));
+  else{list=root.children.filter(x=>!x.directory&&!gone.has(x.nodeId));
+    if(q)folders().filter(f=>!locks[f.name]).forEach(f=>list.push(...f.children.filter(x=>!x.directory&&!gone.has(x.nodeId))))}
   return q?list.filter(x=>x.name.toLowerCase().includes(q)):list;
 }
 function buildBar(cn){
@@ -473,7 +578,7 @@ function renderFiles(c){
   let list=filter==='all'?base.slice():base.filter(f=>kind(f)===filter);
   const S={new:(a,b)=>(b.timestamp||0)-(a.timestamp||0),old:(a,b)=>(a.timestamp||0)-(b.timestamp||0),name:(a,b)=>a.name.localeCompare(b.name,'az'),size:(a,b)=>(b.size||0)-(a.size||0)};
   list.sort(S[sort]);shown=list;
-  if(!list.length){c.insertAdjacentHTML('beforeend',`<div class="empty"><div class="ico">${ic('img',40)}</div>Burada hələ fayl yoxdur.<br>Yükləmək üçün düyməyə bas.</div>`);return}
+  if(!list.length){c.insertAdjacentHTML('beforeend',`<div class="empty"><div class="ico">${ic('img',40)}</div>${cur===FAV?'Hələ sevimli yoxdur.<br>Şəklin üstündəki ♥ düyməsinə bas.':'Burada hələ fayl yoxdur.<br>Yükləmək üçün düyməyə bas.'}</div>`);return}
   const tot=`${list.length} fayl · ${fmtSize(list.reduce((s,f)=>s+(f.size||0),0))}`;
   if(!cur&&!$('search').value){const h=new Date().getHours(),g=h<5?'Gecən xeyrə':h<12?'Sabahın xeyir':h<18?'Günün xeyir':'Axşamın xeyir',nm=(LS.getItem('uname')||'').replace(/[&<>"]/g,'');
     c.insertAdjacentHTML('beforeend',`<div class="hero"><h2>${g}, <span>${nm}</span></h2><p>${tot}</p></div>`)}
@@ -484,46 +589,104 @@ function renderFiles(c){
   list.forEach((f,i)=>{
     const g=dated?(f.timestamp?fmtDate(f.timestamp):'Tarixsiz'):'';
     if(g!==last||!grid){last=g;if(g){const h=document.createElement('div');h.className='grp';h.textContent=g;c.appendChild(h)}grid=document.createElement('div');grid.className='grid';grid.style.marginTop=g?'0':'10px';c.appendChild(grid)}
-    const t=document.createElement('div');t.className='th';t._f=f;t.onclick=()=>openView(i,0);
+    const t=document.createElement('div');t.className='th'+(isFav(f)?' fv':'')+(picked.has(f.nodeId)?' pk':'');t._f=f;t.dataset.id=f.nodeId;
+    t.onclick=()=>{if(t._lp){t._lp=false;return}selMode?pick(t):openView(i,0)};
+    press(t);
     const k=kind(f),ext=(f.name.split('.').pop()||'').toUpperCase().slice(0,5);
     t._m=k!=='doc';
-    t.innerHTML=k==='vid'?`<span class="tag">${ic('play',20)}</span>`:k==='doc'?`${ic('file',30)}<span>${ext}</span><span class="nm">${f.name}</span>`:'';
+    t.innerHTML=(k==='vid'?`<span class="tag">${ic('play',20)}</span>`:k==='doc'?`${ic('file',30)}<span>${ext}</span><span class="nm">${f.name}</span>`:'')+`<span class="ck">${ic('check',15)}</span><button class="hb" title="Sevimli">${ic('heart',17)}</button>`;
+    t.querySelector('.hb').onclick=e=>{e.stopPropagation();toggleFav(f)};
     if(!t._m)t.classList.add('ok');
     grid.appendChild(t);io.observe(t);
   });
 }
-async function blobOf(f){
-  if(cache[f.nodeId])return cache[f.nodeId];
-  const buf=await f.downloadBuffer();
-  const ext=f.name.split('.').pop().toLowerCase();
-  return cache[f.nodeId]=new Blob([buf],{type:IMG.test(f.name)?'image/'+(ext==='jpg'?'jpeg':ext):VID.test(f.name)?'video/mp4':''});
+const infl={},turl={},furl={},tPend={};
+const mimeOf=n=>{const e=n.split('.').pop().toLowerCase();return IMG.test(n)?'image/'+(e==='jpg'?'jpeg':e==='svg'?'svg+xml':e):VID.test(n)?'video/mp4':''};
+const furlOf=(id,b)=>furl[id]||(furl[id]=URL.createObjectURL(b));
+function blobOf(f){
+  if(cache[f.nodeId])return Promise.resolve(cache[f.nodeId]);
+  return infl[f.nodeId]||(infl[f.nodeId]=(async()=>{
+    try{const buf=await f.downloadBuffer();return cache[f.nodeId]=new Blob([buf],{type:mimeOf(f.name)})}
+    finally{delete infl[f.nodeId]}
+  })());
 }
+// Kiçik (aşağı keyfiyyətli) önizləmələr brauzerin yaddaşında saxlanır — növbəti açılışda dərhal görünür
+let idbP;
+function idb(){return idbP||(idbP=new Promise((ok,no)=>{try{const r=indexedDB.open('cv-thumbs',1);r.onupgradeneeded=()=>r.result.createObjectStore('t');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}}))}
+async function tGet(id){try{const d=await idb();return await new Promise(ok=>{const q=d.transaction('t').objectStore('t').get(id);q.onsuccess=()=>ok(q.result||null);q.onerror=()=>ok(null)})}catch(e){return null}}
+async function tSet(id,b){try{const d=await idb();d.transaction('t','readwrite').objectStore('t').put(b,id)}catch(e){}}
+async function makeThumb(blob,max=320,q=.55){
+  let bmp;
+  try{bmp=await createImageBitmap(blob)}
+  catch(e){bmp=await new Promise((ok,no)=>{const i=new Image(),u=URL.createObjectURL(blob);i.onload=()=>{URL.revokeObjectURL(u);ok(i)};i.onerror=()=>{URL.revokeObjectURL(u);no(new Error('img'))};i.src=u})}
+  const w=bmp.width||bmp.naturalWidth,h=bmp.height||bmp.naturalHeight,s=Math.min(1,max/Math.max(w,h));
+  const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*s));c.height=Math.max(1,Math.round(h*s));
+  c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+  if(bmp.close)bmp.close();
+  return new Promise(ok=>c.toBlob(ok,'image/jpeg',q));
+}
+function ensureThumb(f,b){
+  if(!IMG.test(f.name)||turl[f.nodeId]||tPend[f.nodeId])return;
+  tPend[f.nodeId]=1;
+  makeThumb(b).then(tb=>{if(tb){tSet(f.nodeId,tb);turl[f.nodeId]=URL.createObjectURL(tb)}}).catch(()=>{}).finally(()=>delete tPend[f.nodeId]);
+}
+// Yükləmə növbəsi: eyni anda çox şəkil endirib şəbəkəni boğmasın
+const Q={img:{n:0,max:4,q:[]},vid:{n:0,max:1,q:[]}};
+function pump(l){const L=Q[l];while(L.n<L.max&&L.q.length){const j=L.q.shift();L.n++;j().finally(()=>{L.n--;pump(l)})}}
+function enqueue(l,job){return new Promise(res=>{Q[l].q.push(()=>job().then(res,res));pump(l)})}
 async function thumb(t){
-  try{
-    const u=URL.createObjectURL(await blobOf(t._f));
-    const el=document.createElement(IMG.test(t._f.name)?'img':'video');
-    if(el.tagName==='VIDEO'){el.muted=true;el.preload='metadata'}
-    el.onload=el.onloadeddata=()=>t.classList.add('ok');
-    el.src=u;t.insertBefore(el,t.firstChild);
-  }catch(e){}
+  const f=t._f,id=f.nodeId;
+  if(!IMG.test(f.name)){
+    await enqueue('vid',async()=>{
+      if(!t.isConnected)return;
+      try{const b=await blobOf(f);const el=document.createElement('video');el.muted=true;el.preload='metadata';el.onloadeddata=()=>t.classList.add('ok');el.src=furlOf(id,b);t.insertBefore(el,t.firstChild)}catch(e){}
+    });return;
+  }
+  // 1) dərhal: yaddaşdakı kiçik, bulanıq versiya
+  if(!cache[id]){
+    let u=turl[id];
+    if(!u){const tb=await tGet(id);if(tb)u=turl[id]=URL.createObjectURL(tb)}
+    if(u&&t.isConnected&&!t.querySelector('img')){const im=new Image();im.className='lq';im.onload=()=>t.classList.add('ok');im.src=u;t.insertBefore(im,t.firstChild)}
+  }
+  // 2) arxa planda: tam keyfiyyətli şəkil gəlincə yumşaq keçidlə əvəz olunur
+  await enqueue('img',async()=>{
+    if(!t.isConnected)return;
+    try{
+      const b=await blobOf(f);ensureThumb(f,b);
+      if(!t.isConnected)return;
+      const im=new Image();im.className='hq';
+      im.onload=()=>{t.classList.add('ok','full');im.classList.add('on');setTimeout(()=>{const l=t.querySelector('.lq');if(l)l.remove()},700)};
+      im.onerror=()=>t.classList.add('ok');
+      im.src=furlOf(id,b);t.appendChild(im);
+    }catch(e){}
+  });
 }
 
 // Baxış
+let vtok=0;
 async function openView(i,dir){
-  idx=i;const f=shown[i];
+  idx=i;const f=shown[i],tok=++vtok,isI=IMG.test(f.name);
   $('viewer').classList.add('show');$('info').classList.remove('show');
   $('cnt').textContent=(i+1)+' / '+shown.length;$('cap').textContent=f.name;
   $('vbody').className='';$('vbody').innerHTML='<div class="spin"></div>';
   $('bPrev').style.visibility=i>0?'visible':'hidden';
   $('bNext').style.visibility=i<shown.length-1?'visible':'hidden';
-  const b=await blobOf(f);
-  if(shown[idx]!==f)return;
-  const u=URL.createObjectURL(b);
+  syncHearts();
+  const bp=blobOf(f);bp.catch(()=>{});
+  if(isI&&!cache[f.nodeId]){
+    let u=turl[f.nodeId];
+    if(!u){const tb=await tGet(f.nodeId);if(tb)u=turl[f.nodeId]=URL.createObjectURL(tb)}
+    if(u&&tok===vtok&&!cache[f.nodeId])$('vbody').innerHTML=`<img class="vlq" src="${u}"><div class="spin vs"></div>`;
+  }
+  let b;
+  try{b=await bp}catch(e){if(tok===vtok)$('vbody').innerHTML='<div style="text-align:center;opacity:.8">Yüklənmədi</div>';return}
+  if(tok!==vtok)return;
+  const u=furlOf(f.nodeId,b);
   $('vbody').className=dir>0?'inR':dir<0?'inL':'inP';
-  if(IMG.test(f.name))$('vbody').innerHTML=`<img src="${u}">`;
+  if(isI)$('vbody').innerHTML=`<img src="${u}">`;
   else if(VID.test(f.name))$('vbody').innerHTML=`<video src="${u}" controls autoplay playsinline></video>`;
   else $('vbody').innerHTML=`<div style="text-align:center">${ic('file',64)}<p style="margin-top:12px">${f.name}</p><p style="font-size:13px;opacity:.6;margin-top:6px">Önizləmə yoxdur. Endir düyməsindən istifadə et.</p></div>`;
-  info(f,b);
+  info(f,b);ensureThumb(f,b);
   const nx=shown[i+1];if(nx&&IMG.test(nx.name))blobOf(nx).catch(()=>{});
 }
 async function info(f,b){
@@ -548,17 +711,19 @@ async function info(f,b){
 const go=d=>{const n=idx+d;if(n>=0&&n<shown.length)openView(n,d)};
 $('bPrev').onclick=()=>go(-1);$('bNext').onclick=()=>go(1);
 $('bI').onclick=()=>$('info').classList.toggle('show');
-$('bC').onclick=()=>{$('viewer').classList.remove('show');setTimeout(()=>{if(!$('viewer').classList.contains('show'))$('vbody').innerHTML=''},350)};
+$('bC').onclick=()=>{vtok++;$('viewer').classList.remove('show');if(favDirty&&cur===FAV){favDirty=false;render()}setTimeout(()=>{if(!$('viewer').classList.contains('show'))$('vbody').innerHTML=''},350)};
 $('bD').onclick=async()=>{const f=shown[idx],a=document.createElement('a');a.href=URL.createObjectURL(await blobOf(f));a.download=f.name;a.click()};
 $('bX').onclick=async()=>{
   if(!confirm('Bu fayl silinsin?'))return;
   const f=shown[idx];await f.delete(true);gone.add(f.nodeId);delete cache[f.nodeId];
   $('bC').click();toast('Silindi');render();
 };
-let sx=0;const vb=$('vbody');
+let sx=0,lastTap=0,lastTouch=0;const vb=$('vbody');
 $('vmain').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;vb.style.transition='none'},{passive:true});
 $('vmain').addEventListener('touchmove',e=>{if(!$('info').classList.contains('show'))vb.style.transform=`translateX(${(e.touches[0].clientX-sx)*.45}px)`},{passive:true});
-$('vmain').addEventListener('touchend',e=>{vb.style.transition='';vb.style.transform='';const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>70&&!$('info').classList.contains('show'))go(d<0?1:-1)});
+$('vmain').addEventListener('touchend',e=>{vb.style.transition='';vb.style.transform='';const d=e.changedTouches[0].clientX-sx;lastTouch=Date.now();
+  if(Math.abs(d)<12&&e.target.tagName==='IMG'){const n=Date.now();if(n-lastTap<320){lastTap=0;likeView()}else lastTap=n}
+  if(Math.abs(d)>70&&!$('info').classList.contains('show'))go(d<0?1:-1)});
 document.addEventListener('keydown',e=>{
   if(!$('viewer').classList.contains('show'))return;
   if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1);if(e.key==='Escape')$('bC').click();
@@ -578,7 +743,7 @@ $('fab').onclick=async()=>{
     $('fName').value='';$('fPass').value='';
     if(!await ask('mFolder'))return;
     const name=$('fName').value.trim();
-    if(!name||name===CONFIG.META)return toast('Ad yararsızdır');
+    if(!name||name===CONFIG.META||name.toLowerCase()===FAV.name.toLowerCase())return toast('Ad yararsızdır');
     if(folders().some(f=>f.name===name))return toast('Bu qovluq artıq var');
     await root.mkdir(name);
     if($('fPass').value){locks[name]=await sha($('fPass').value);unlocked.add(name);await saveLocks()}
@@ -587,17 +752,27 @@ $('fab').onclick=async()=>{
 };
 async function uploadFiles(files){
   if(!root||!files.length)return;
-  const target=cur||root,pg=$('prog');let n=0;
-  pg.style.opacity=1;pg.style.width='4%';
-  for(const f of files){
-    toast(`Yüklənir ${++n}/${files.length}`);
-    const buf=new Uint8Array(await f.arrayBuffer());
-    try{await target.upload({name:f.name,size:buf.length},buf).complete}catch(err){toast('Xəta: '+f.name)}
-    pg.style.width=Math.max(4,n/files.length*100)+'%';
-  }
-  toast('Yükləmə tamamlandı');render();
-  setTimeout(()=>{pg.style.opacity=0;setTimeout(()=>pg.style.width='0',450)},500);
-  refreshQuota();
+  if(tkBusy)return toast('Əvvəlki yükləmə hələ davam edir');
+  const target=(cur&&cur!==FAV)?cur:root;
+  const items=files.map(file=>{
+    const it={name:file.name,size:file.size,
+      preview:IMG.test(file.name)?()=>makeThumb(file):null,
+      async run(u){
+        u.label('Hazırlanır');
+        const buf=new Uint8Array(await file.arrayBuffer());
+        u.label('Yüklənir');
+        const up=target.upload({name:file.name,size:buf.length},buf);
+        up.on('progress',p=>u.prog(p.bytesUploaded/(p.bytesTotal||buf.length||1)));
+        const nf=await up.complete;
+        cache[nf.nodeId]=new Blob([file],{type:file.type||mimeOf(file.name)});
+        if(IMG.test(file.name)){const tb=it.thumbBlob||await makeThumb(file).catch(()=>null);if(tb){tSet(nf.nodeId,tb);turl[nf.nodeId]=URL.createObjectURL(tb)}}
+        return nf;
+      }};
+    return it;
+  });
+  const r=await runTasks('Yüklənir',items);
+  render();refreshQuota();
+  toast(r.bad?`${r.ok} fayl yükləndi, ${r.bad} xəta`:'Yükləmə tamamlandı');
 }
 $('file').onchange=async e=>{const fs=[...e.target.files];e.target.value='';await uploadFiles(fs)};
 $('fileG').onchange=async e=>{const fs=[...e.target.files];e.target.value='';await uploadFiles(fs)};
@@ -623,6 +798,223 @@ $('content').addEventListener('scroll',e=>{
   if(y<lastY-4)$('fab').classList.remove('hide');
   lastY=y;
 },{passive:true});
+// ===================== v7: sevimlilər, seçim, köçürmə, yükləmə ekranı =====================
+const FAV={name:'Sevimlilərim'};
+const favMap=new Map();let favDirty=false;
+const isFav=f=>favMap.has(f.nodeId)?favMap.get(f.nodeId):!!(f.favorited||(f.attributes&&f.attributes.fav));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function syncHearts(){
+  document.querySelectorAll('.th[data-id]').forEach(t=>t.classList.toggle('fv',isFav(t._f)));
+  const f=shown[idx];
+  if(f&&$('viewer').classList.contains('show')){const on=isFav(f);$('bH').classList.toggle('on',on)}
+}
+async function setFav(f,v){
+  favMap.set(f.nodeId,v);favDirty=true;syncHearts();
+  try{await f.setAttributes({fav:v?1:0})}
+  catch(e){favMap.set(f.nodeId,!v);syncHearts();toast('Sevimli yadda saxlanmadı');return false}
+  return true;
+}
+async function toggleFav(f){const v=!isFav(f);toast(v?'Sevimlilərə əlavə edildi':'Sevimlilərdən çıxarıldı');await setFav(f,v)}
+function likeView(){
+  const f=shown[idx];if(!f)return;
+  if(!isFav(f))toggleFav(f);
+  const h=$('hp');h.classList.remove('go');void h.offsetWidth;h.classList.add('go');
+}
+$('bH').onclick=()=>{const f=shown[idx];if(f)toggleFav(f)};
+$('vbody').addEventListener('dblclick',e=>{if(Date.now()-lastTouch<700)return;if(e.target.tagName==='IMG')likeView()});
+
+// ----- seçim rejimi
+let selMode=false;const picked=new Map();
+function updSel(){
+  $('sN').textContent=picked.size;
+  ['sFav','sCp','sMv'].forEach(i=>$(i).disabled=!picked.size);
+}
+function setSel(on){
+  selMode=on;if(!on)picked.clear();
+  document.body.classList.toggle('sel',on);$('sbar').classList.toggle('show',on);$('bSel').classList.toggle('on',on);
+  if(!on)document.querySelectorAll('.th.pk').forEach(t=>t.classList.remove('pk'));
+  updSel();
+}
+function pick(t){
+  const f=t._f;
+  if(picked.has(f.nodeId)){picked.delete(f.nodeId);t.classList.remove('pk')}else{picked.set(f.nodeId,f);t.classList.add('pk')}
+  updSel();
+}
+function press(t){
+  let tm,x=0,y=0;
+  t.addEventListener('pointerdown',e=>{t._lp=false;x=e.clientX;y=e.clientY;clearTimeout(tm);tm=setTimeout(()=>{t._lp=true;if(navigator.vibrate)try{navigator.vibrate(12)}catch(_){}
+    if(!selMode)setSel(true);pick(t)},480)});
+  ['pointerup','pointercancel','pointerleave'].forEach(n=>t.addEventListener(n,()=>clearTimeout(tm)));
+  t.addEventListener('pointermove',e=>{if(Math.abs(e.clientX-x)+Math.abs(e.clientY-y)>10)clearTimeout(tm)});
+  t.addEventListener('contextmenu',e=>e.preventDefault());
+}
+$('bSel').onclick=()=>setSel(!selMode);
+$('sX').onclick=()=>setSel(false);
+$('sAll').onclick=()=>{
+  const all=shown.length&&shown.every(f=>picked.has(f.nodeId));
+  shown.forEach(f=>all?picked.delete(f.nodeId):picked.set(f.nodeId,f));
+  document.querySelectorAll('.th[data-id]').forEach(t=>t.classList.toggle('pk',picked.has(t._f.nodeId)));
+  updSel();
+};
+$('sFav').onclick=async()=>{
+  const fs=[...picked.values()];if(!fs.length)return;
+  const v=!fs.every(isFav);setSel(false);
+  toast(v?'Sevimlilərə əlavə edildi':'Sevimlilərdən çıxarıldı');
+  await Promise.all(fs.map(f=>setFav(f,v)));
+  if(cur===FAV){favDirty=false;render()}
+};
+$('sCp').onclick=()=>transfer('copy');
+$('sMv').onclick=()=>transfer('move');
+
+// ----- köçür / kopyala
+async function pickTarget(mode){
+  const opts=[];
+  if(cur)opts.push({label:'Ana menyu',dir:root,ico:'img'});
+  folders().filter(f=>f!==cur).forEach(f=>opts.push({label:f.name,dir:f,lock:!!locks[f.name]}));
+  if(!opts.length){toast('Əvvəlcə qovluq yarat');return null}
+  $('mvT').textContent=(mode==='copy'?'Kopyala':'Köçür')+' · '+picked.size+' fayl';
+  $('mvL').innerHTML=opts.map((o,i)=>`<button class="opt" data-i="${i}"><span style="display:flex;align-items:center;gap:14px">${ic(o.ico||'folder',22)}${esc(o.label)}</span>${o.lock?ic('lock',18):''}</button>`).join('');
+  $('mvL').querySelectorAll('.opt').forEach(b=>b.onclick=()=>close('mMove',opts[b.dataset.i]));
+  const r=await ask('mMove');if(!r)return null;
+  if(r.lock&&!unlocked.has(r.dir.name)){
+    $('pIn').value='';const ok=await ask('mPass');
+    if(!ok||await sha($('pIn').value)!==locks[r.dir.name]){if(ok)toast('Şifrə səhvdir');return null}
+    unlocked.add(r.dir.name);
+  }
+  return r.dir;
+}
+function uniqueName(dir,name){
+  const has=n=>dir.children.some(c=>!c.directory&&c.name===n);
+  if(!has(name))return name;
+  const p=name.lastIndexOf('.'),base=p>0?name.slice(0,p):name,ext=p>0?name.slice(p):'';
+  let k=1,n;do{n=`${base} (kopya${k>1?' '+k:''})${ext}`;k++}while(has(n));return n;
+}
+async function transfer(mode){
+  if(!picked.size||tkBusy)return;
+  const target=await pickTarget(mode);if(!target)return;
+  const files=[...picked.values()].filter(f=>mode==='copy'||f.parent!==target);
+  if(!files.length){setSel(false);return toast('Fayllar artıq bu qovluqdadır')}
+  if(mode==='move'){
+    let ok=0,bad=0;toast('Köçürülür...');
+    for(const f of files){
+      try{
+        await f.moveTo(target);
+        const old=f.parent;
+        if(old&&old!==target){const k=old.children.indexOf(f);if(k>=0)old.children.splice(k,1);f.parent=target;target.children.push(f)}
+        ok++;
+      }catch(e){bad++}
+    }
+    setSel(false);render();
+    toast(bad?`${ok} fayl köçürüldü, ${bad} xəta`:`${ok} fayl "${target===root?'Ana menyu':target.name}" qovluğuna köçürüldü`);
+  }else{
+    const items=files.map(f=>{
+      const it={name:f.name,size:f.size,
+        preview:IMG.test(f.name)?async()=>{const t=await tGet(f.nodeId);return t||(cache[f.nodeId]?makeThumb(cache[f.nodeId]):null)}:null,
+        async run(u){
+          u.label('Endirilir');u.prog(.06);
+          const b=await blobOf(f);u.prog(.35);u.label('Kopyalanır');
+          const buf=new Uint8Array(await b.arrayBuffer());
+          const up=target.upload({name:uniqueName(target,f.name),size:buf.length},buf);
+          up.on('progress',p=>u.prog(.35+.65*p.bytesUploaded/(p.bytesTotal||buf.length||1)));
+          const nf=await up.complete;
+          cache[nf.nodeId]=b;
+          const tb=await tGet(f.nodeId);if(tb){tSet(nf.nodeId,tb);turl[nf.nodeId]=URL.createObjectURL(tb)}
+          return nf;
+        }};
+      return it;
+    });
+    const r=await runTasks('Kopyalanır',items);
+    setSel(false);render();refreshQuota();
+    toast(r.bad?`${r.ok} fayl kopyalandı, ${r.bad} xəta`:`${r.ok} fayl kopyalandı`);
+  }
+}
+
+// ----- animasiyalı yükləmə / kopyalama ekranı
+let tkBusy=false;
+async function runTasks(title,items,conc=2){
+  const n=items.length,st=items.map(()=>({s:'w',p:0})),rows=[],L=$('tkL'),pg=$('prog'),results=new Array(n).fill(null);
+  $('tkT').textContent=title;L.innerHTML='';
+  items.forEach((it,i)=>{
+    const r=document.createElement('div');r.className='ti w';r.style.animationDelay=Math.min(i,12)*35+'ms';
+    r.innerHTML=`<div class="tt">${ic(IMG.test(it.name)?'img':VID.test(it.name)?'play':'file',20)}</div><div class="tm"><div class="tn"></div><div class="ts">Növbədə</div><div class="tp"><i></i></div></div><div class="tc"><span class="dot"></span></div>`;
+    r.querySelector('.tn').textContent=it.name;L.appendChild(r);rows.push(r);
+  });
+  const paint=i=>{
+    const x=st[i],r=rows[i],tc=r.querySelector('.tc');
+    r.className='ti '+x.s+(x.s==='r'&&x.p<.02?' ind':'');
+    r.querySelector('.tp i').style.width=(x.s==='d'?100:x.p*100)+'%';
+    r.querySelector('.ts').textContent=
+      x.s==='w'?'Növbədə':
+      x.s==='r'?(x.t||'Yüklənir')+(x.p>=.02?' '+Math.round(x.p*100)+'%':'...'):
+      x.s==='d'?'Tamamlandı · '+fmtSize(items[i].size||0):
+      'Alınmadı'+(x.err?': '+String(x.err).slice(0,40):'');
+    if(tc.dataset.s!==x.s){tc.dataset.s=x.s;tc.innerHTML=x.s==='r'?'<span class="spin"></span>':x.s==='d'?ic('check',22):x.s==='e'?ic('x',22):'<span class="dot"></span>'}
+  };
+  const ov=()=>{
+    const done=st.filter(x=>x.s==='d').length,bad=st.filter(x=>x.s==='e').length;
+    const p=st.reduce((a,x)=>a+(x.s==='d'?1:x.p),0)/n*100;
+    $('tkB').style.width=p+'%';
+    $('tkS').textContent=`${done}/${n} tamamlandı`+(bad?` · ${bad} xəta`:'');
+    $('tkPill').style.setProperty('--p',p);$('tkPt').textContent=done+'/'+n;
+    pg.style.opacity=1;pg.style.width=Math.max(4,p)+'%';
+  };
+  const ctl=m=>{
+    const ok=$('tkOk'),no=$('tkNo');
+    if(m==='run'){ok.disabled=true;ok.textContent='Davam edir...';no.style.display='none'}
+    else if(m==='done'){ok.disabled=false;ok.textContent='Hazırdır';no.style.display='none';ok.onclick=()=>{$('tk').classList.remove('show');setTimeout(()=>{pg.style.opacity=0;setTimeout(()=>pg.style.width='0',450)},300)}}
+    else{ok.disabled=false;no.style.display='';no.textContent='Bağla'}
+  };
+  // kiçik şəkillər arxa planda hazırlanır
+  let pc=Promise.resolve();
+  items.forEach((it,i)=>{pc=pc.then(async()=>{
+    const b=it.preview?await it.preview():null;
+    if(b){it.thumbBlob=b;const im=new Image();im.src=URL.createObjectURL(b);const tt=rows[i].querySelector('.tt');tt.innerHTML='';tt.appendChild(im)}
+  }).catch(()=>{})});
+  async function exec(list){
+    let k=0;
+    await Promise.all(Array.from({length:Math.min(conc,list.length)},async()=>{
+      while(k<list.length){
+        const i=list[k++];st[i]={s:'r',p:0};paint(i);ov();
+        const u={prog:v=>{st[i].p=Math.max(st[i].p,Math.min(1,v||0));paint(i);ov()},label:t=>{st[i].t=t;paint(i)}};
+        try{results[i]=await items[i].run(u);st[i]={s:'d',p:1}}
+        catch(e){st[i]={s:'e',p:0,err:(e&&e.message)||e}}
+        paint(i);ov();
+      }
+    }));
+  }
+  tkBusy=true;window.onbeforeunload=e=>{e.preventDefault();e.returnValue='';return ''};
+  let wl=null;try{wl=await navigator.wakeLock.request('screen')}catch(e){}
+  ctl('run');rows.forEach((_,i)=>paint(i));ov();
+  $('tkPill').classList.remove('show');$('tk').classList.add('show');
+  let todo=items.map((_,i)=>i);
+  for(;;){
+    await exec(todo);
+    const bad=st.map((x,i)=>x.s==='e'?i:-1).filter(i=>i>=0);
+    if(!bad.length)break;
+    $('tkT').textContent='Bəzi fayllar alınmadı';
+    $('tkPill').classList.remove('show');$('tk').classList.add('show');
+    ctl('fail');$('tkOk').textContent='Yenidən cəhd et ('+bad.length+')';
+    const act=await new Promise(r=>{$('tkOk').onclick=()=>r('retry');$('tkNo').onclick=()=>r('close')});
+    if(act==='close')break;
+    ctl('run');$('tkT').textContent=title;
+    bad.forEach(i=>{st[i]={s:'w',p:0};paint(i)});todo=bad;
+  }
+  tkBusy=false;window.onbeforeunload=null;if(wl)try{wl.release()}catch(e){}
+  const ok=st.filter(x=>x.s==='d').length,bad=st.filter(x=>x.s==='e').length;
+  $('tkT').textContent=bad?'Tamamlandı (xətalarla)':'Hamısı hazırdır ✓';
+  ctl('done');
+  if(!$('tk').classList.contains('show')){$('tkPill').classList.remove('show');setTimeout(()=>{pg.style.opacity=0;setTimeout(()=>pg.style.width='0',450)},500)}
+  return {results,ok,bad};
+}
+$('tkMin').onclick=()=>{$('tk').classList.remove('show');if(tkBusy)$('tkPill').classList.add('show')};
+$('tkPill').onclick=()=>{$('tkPill').classList.remove('show');$('tk').classList.add('show')};
+// ikonlar
+[['bH','heart'],['bSel','sel'],['tkMin','down'],['sX','x'],['sAll','sel'],['sFav','heart']].forEach(([i,n])=>$(i).innerHTML=ic(n,i==='tkMin'?22:21));
+$('sCp').innerHTML=ic('copy',20)+'<span>Kopyala</span>';
+$('sMv').innerHTML=ic('move',20)+'<span>Köçür</span>';
+$('hp').innerHTML=ic('heart',120);
+updSel();
+
 init();
 </script>
 </body>
