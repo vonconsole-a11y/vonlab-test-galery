@@ -379,6 +379,38 @@ body.sel .gck{display:flex}
 #vnb svg{width:56px;height:56px;opacity:.45}
 #viewer.io #vnb{display:none}
 #vbody{will-change:transform}
+
+/* ===== v11: sakit, düz görünüş (çıxıntılar, parıltılar, hover qalxmaları silindi) ===== */
+.logo svg,.av,.fc .ico,.empty .ico,.quota{filter:none;box-shadow:none}
+.av{background:var(--ac)}
+.quota{background:var(--bg2)}
+/* şəkil şəbəkəsi: dar, bərabər, az yuvarlaq */
+.grid{gap:2px;padding:0}
+.th{border-radius:3px;transform:none;transition:opacity .35s}
+.th.in,.th.in:hover,.th:hover,.th:active{transform:none;box-shadow:none}
+.th::after,.th:hover::after{display:none}
+.th.ok:hover img,.th.ok:hover video{transform:none}
+/* qovluq kartları: düz */
+.fc,.fvc{background:var(--bg2)!important;box-shadow:none;transition:background .2s}
+.fc:hover,.fc:active{transform:none;box-shadow:none}
+.fc:hover{background:var(--bd)!important}
+.fc>.wm{display:none}
+/* düymələr */
+#fab{background:var(--ac);box-shadow:0 2px 8px #0003;border-radius:16px}
+#fab:hover{transform:none}
+.th .hb:hover,.st.on{transform:none}
+.st.on{box-shadow:0 0 0 2px var(--vtx)}
+#toast{box-shadow:none}
+/* alt naviqasiya: üzən deyil, ekrana yapışıq */
+nav .pl,nav .on .pl{padding:4px 22px}
+@media(max-width:799px){
+ nav{left:0;right:0;bottom:0;border:0;border-top:1px solid var(--bd);border-radius:0;padding:4px 0 calc(4px + env(safe-area-inset-bottom));background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+ #fab{bottom:calc(84px + env(safe-area-inset-bottom))}
+ #sbar{bottom:calc(84px + env(safe-area-inset-bottom))}
+ #content{padding-bottom:160px}
+ #toast{bottom:calc(150px + env(safe-area-inset-bottom))}
+}
+@media(min-width:800px){.grid{gap:3px;padding:0 18px}}
 </style>
 </head>
 <body>
