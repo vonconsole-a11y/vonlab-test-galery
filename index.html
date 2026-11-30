@@ -380,37 +380,43 @@ body.sel .gck{display:flex}
 #viewer.io #vnb{display:none}
 #vbody{will-change:transform}
 
-/* ===== v11: sakit, düz görünüş (çıxıntılar, parıltılar, hover qalxmaları silindi) ===== */
-.logo svg,.av,.fc .ico,.empty .ico,.quota{filter:none;box-shadow:none}
-.av{background:var(--ac)}
-.quota{background:var(--bg2)}
-/* şəkil şəbəkəsi: dar, bərabər, az yuvarlaq */
-.grid{gap:2px;padding:0}
-.th{border-radius:3px;transform:none;transition:opacity .35s}
-.th.in,.th.in:hover,.th:hover,.th:active{transform:none;box-shadow:none}
-.th::after,.th:hover::after{display:none}
-.th.ok:hover img,.th.ok:hover video{transform:none}
-/* qovluq kartları: düz */
-.fc,.fvc{background:var(--bg2)!important;box-shadow:none;transition:background .2s}
-.fc:hover,.fc:active{transform:none;box-shadow:none}
-.fc:hover{background:var(--bd)!important}
-.fc>.wm{display:none}
-/* düymələr */
-#fab{background:var(--ac);box-shadow:0 2px 8px #0003;border-radius:16px}
-#fab:hover{transform:none}
-.th .hb:hover,.st.on{transform:none}
-.st.on{box-shadow:0 0 0 2px var(--vtx)}
-#toast{box-shadow:none}
-/* alt naviqasiya: üzən deyil, ekrana yapışıq */
-nav .pl,nav .on .pl{padding:4px 22px}
+/* ===== v11: kənar boşluqlar, baxış ekranı, alt lent, "i" düyməsi aşağıda ===== */
+/* şəkil şəbəkəsi: kənarlara qədər, nazik aralıq */
+.grid,.grid{gap:2px;padding:0}
+.th{border-radius:0}
+.th.in:hover{box-shadow:none;transform:scale(.985)}
+.grp{padding-left:12px;padding-right:12px}
+@media(min-width:800px){.grid{gap:3px;padding:0}.grp,.sum{padding-left:14px}}
+/* alt naviqasiya: kənardan kənara */
 @media(max-width:799px){
- nav{left:0;right:0;bottom:0;border:0;border-top:1px solid var(--bd);border-radius:0;padding:4px 0 calc(4px + env(safe-area-inset-bottom));background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
- #fab{bottom:calc(84px + env(safe-area-inset-bottom))}
- #sbar{bottom:calc(84px + env(safe-area-inset-bottom))}
+ nav{left:0;right:0;bottom:0;border:0;border-top:1px solid var(--bd);border-radius:0;box-shadow:none;padding:4px 0 calc(4px + env(safe-area-inset-bottom));background:var(--glass)}
+ #fab{bottom:calc(80px + env(safe-area-inset-bottom))}
+ #sbar{bottom:calc(80px + env(safe-area-inset-bottom))}
  #content{padding-bottom:160px}
  #toast{bottom:calc(150px + env(safe-area-inset-bottom))}
 }
-@media(min-width:800px){.grid{gap:3px;padding:0 18px}}
+/* baxış ekranı: üst panel */
+#vtop #bI{display:none}
+#vtop{gap:2px}
+#vtop #cnt{display:block;flex:none;order:3;font-size:12.5px;line-height:1;padding:7px 12px;margin-right:8px;border-radius:14px;background:#8882;color:var(--vtx);opacity:1}
+#vtop #cap{order:2}
+/* alt önizləmə lenti */
+#sc{--sw:44px;gap:6px;padding:12px 0 12px}
+#sc::before,#sc::after{width:calc(50% - var(--sw)/2 - 6px)}
+.st{width:var(--sw);height:var(--sw);border-radius:10px;background:var(--bg2);color:var(--tx2);opacity:.6;transform:scale(.9)}
+.st.on{opacity:1;transform:scale(1.18);box-shadow:0 0 0 2px var(--vtx),0 4px 14px #0005}
+.st img{border-radius:inherit}
+@media(min-width:800px){#sc{--sw:52px}}
+#vbot{padding-top:10px;background:linear-gradient(transparent,var(--vbg) 22%)}
+/* alt əməliyyat paneli: 5 bərabər düymə */
+#abar{max-width:560px;gap:0;padding:0 8px calc(6px + env(safe-area-inset-bottom))}
+.ab{flex:1;min-width:0;padding:9px 2px 7px;white-space:nowrap}
+.ab.act{color:var(--ac)}
+/* məlumat paneli */
+#info .ix{display:flex}
+#info h3{padding-right:46px;margin-bottom:14px}
+#info div{border:0;padding:12px 14px;margin-bottom:8px;background:var(--bg2);border-radius:14px}
+#info small{margin-bottom:3px}
 </style>
 </head>
 <body>
@@ -472,7 +478,7 @@ nav .pl,nav .on .pl{padding:4px 22px}
     <div id="vnb"><div class="nl"></div><div class="nr"></div></div>
     <div id="vbody"></div>
     <div id="info"></div>
-    <div id="vbot"><div id="strip"><div id="sc"></div></div><div id="abar"><button class="ab" id="aS"></button><button class="ab" id="aH"></button><button class="ab" id="aD"></button><button class="ab" id="aX"></button></div></div>
+    <div id="vbot"><div id="strip"><div id="sc"></div></div><div id="abar"><button class="ab" id="aS"></button><button class="ab" id="aH"></button><button class="ab" id="aD"></button><button class="ab" id="aI"></button><button class="ab" id="aX"></button></div></div>
   </div>
 </div>
 <div id="toast"></div>
@@ -902,8 +908,10 @@ sc.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){sc.scr
 
 // ===== Alt əməliyyat paneli (Google Fotoğraflar tərzi) =====
 I.share='<circle cx="6" cy="12" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M8 11l8-4M8 13l8 4"/>';
-[['aS','share','Paylaş'],['aH','heart','Sevimli'],['aD','dl','Endir'],['aX','trash','Sil']].forEach(([id,n,t])=>$(id).innerHTML=ic(n)+'<span>'+t+'</span>');
+[['aS','share','Paylaş'],['aH','heart','Sevimli'],['aD','dl','Endir'],['aI','info','Məlumat'],['aX','trash','Sil']].forEach(([id,n,t])=>$(id).innerHTML=ic(n)+'<span>'+t+'</span>');
 $('aD').onclick=()=>$('bD').click();
+$('aI').onclick=()=>$('bI').click();
+new MutationObserver(()=>$('aI').classList.toggle('act',$('info').classList.contains('show'))).observe($('info'),{attributes:true,attributeFilter:['class']});
 $('aX').onclick=()=>$('bX').click();
 $('aH').onclick=()=>{
   const f=shown[idx];if(!f)return;const was=isFav(f);$('bH').click();
