@@ -132,6 +132,72 @@ nav .on .pl{background:var(--acs);padding:4px 26px}
  #info{left:auto;top:0;right:0;width:350px;max-height:none;border-radius:0;transform:translateX(105%);padding-top:76px}
  #info.show{transform:none}
 }
+
+/* ===== v8: yeni tam ekran görüntüləyici ===== */
+#vtop{z-index:7}
+#vtop,#strip,.nv{transition:opacity .3s var(--ez),transform .38s var(--ez),visibility .3s,background .2s}
+#viewer.ui-off #vtop{opacity:0;transform:translateY(-26px);visibility:hidden;pointer-events:none}
+#viewer.ui-off #strip{opacity:0;transform:translateY(40px);visibility:hidden;pointer-events:none}
+#viewer.ui-off .nv{opacity:0;pointer-events:none}
+#vbody{touch-action:none;-webkit-user-select:none;user-select:none;transition:transform .35s var(--ez),padding .4s var(--ez)}
+#vbody img{will-change:transform;-webkit-user-drag:none;user-drag:none;cursor:zoom-in}
+#vbody.zm img{cursor:grab}#vbody.pn img{cursor:grabbing}
+#strip{position:absolute;left:0;right:0;bottom:0;z-index:5;padding:34px 0 calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#000b 42%,#000e)}
+#strip #cap{position:static;padding:0 18px 8px;background:none;font-size:13px;opacity:.88;text-align:center;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sc{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:7px 0 5px;scrollbar-width:none;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x}
+#sc::-webkit-scrollbar{display:none}
+#sc::before,#sc::after{content:'';flex:none;width:calc(50% - 30px)}
+.st{flex:none;width:46px;height:62px;padding:0;border-radius:9px;overflow:hidden;position:relative;background:#2a2b2e;color:#fff;opacity:.5;transform:scale(.92);transition:transform .32s var(--ez),opacity .3s,box-shadow .3s}
+.st:hover{opacity:.85}
+.st.on{opacity:1;transform:scale(1.14);box-shadow:0 0 0 2px #fff,0 6px 16px #0008;z-index:2}
+.st img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s;-webkit-user-drag:none;pointer-events:none}
+.st img.ok{opacity:1}
+.st svg{width:20px;height:20px;opacity:.75}
+.st .vd{position:absolute;right:3px;bottom:3px;width:16px;height:16px;border-radius:50%;background:#0009;display:flex;align-items:center;justify-content:center}
+.st .vd svg{width:10px;height:10px;opacity:1}
+.st.fv::after{content:'';position:absolute;left:4px;top:4px;width:7px;height:7px;border-radius:50%;background:#ff3b5c;box-shadow:0 0 0 1.5px #0007}
+#info .ix{position:absolute;right:14px;top:14px;background:var(--bg2);color:var(--tx);display:none}
+#info .ix:hover{background:var(--bd)}
+@media(min-width:800px){
+ .st{width:56px;height:74px}#sc::before,#sc::after{width:calc(50% - 34px)}
+ #info .ix{display:flex}
+ #viewer.io #vtop,#viewer.io #strip{right:350px}
+ #viewer.io #vbody{padding-right:350px}
+ #viewer.io #bNext{right:366px!important}
+}
+@media(max-width:799px){#viewer.io #strip{opacity:0;transform:translateY(100%);visibility:hidden;pointer-events:none}}
+@media(prefers-reduced-motion:reduce){.st,#vbody{transition:none}}
+
+/* ===== v9: Google Fotoğraflar tərzi, telefon üçün ===== */
+#viewer{--vbg:var(--bg);--vtx:var(--tx);background:var(--vbg);color:var(--vtx);transition:opacity .3s,visibility .3s,background .3s}
+#viewer.ui-off{--vbg:#000;--vtx:#fff}
+#viewer.drag{transition:visibility .3s,background .3s}
+#vtop{padding:calc(6px + env(safe-area-inset-top)) 6px 34px;background:linear-gradient(var(--vbg) 35%,transparent)}
+#vtop #bH,#vtop #bD,#vtop #bX,#vtop #cnt{display:none}
+#viewer #vtop .ib{background:none;backdrop-filter:none;-webkit-backdrop-filter:none;margin-left:0;color:var(--vtx)}
+#viewer #vtop .ib:hover,#abar .ab:hover{background:#8883}
+#vtop #cap{position:static;flex:1;min-width:0;padding:0 6px;background:none;text-align:left;font-size:14px;color:var(--vtx);opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vbot{position:absolute;left:0;right:0;bottom:0;z-index:5;padding-top:22px;background:linear-gradient(transparent,var(--vbg) 30%);transition:opacity .3s var(--ez),transform .38s var(--ez),visibility .3s}
+#viewer.ui-off #vbot{opacity:0;transform:translateY(40px);visibility:hidden;pointer-events:none}
+#strip{position:static;padding:0;background:none}
+#sc{padding:4px 0 6px}
+#abar{display:flex;justify-content:space-around;max-width:480px;margin:0 auto;padding:2px 10px calc(6px + env(safe-area-inset-bottom))}
+.ab{flex-direction:column;gap:3px;min-width:68px;padding:9px 6px 7px;border-radius:18px;font-size:11.5px;color:var(--vtx)}
+.ab svg{width:24px;height:24px}
+.ab.on{color:#ff3b5c}.ab.on svg{fill:currentColor}
+.nv{background:#8884;color:var(--vtx)}.nv:hover{background:#8886}
+#vbody .vs{border-color:#8884;border-top-color:var(--vtx)}
+#viewer.io #vbot{right:350px}
+@media(min-width:800px){#viewer.io #vbot{right:350px}}
+@media(max-width:799px){
+ #viewer.io #vbot{right:0;opacity:0;transform:translateY(100%);visibility:hidden;pointer-events:none}
+ .st{width:40px;height:52px;border-radius:8px}
+ #sc::before,#sc::after{width:calc(50% - 26px)}
+ #info{max-height:48%;border-radius:26px 26px 0 0;padding:20px 22px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px #0004;overscroll-behavior:contain}
+ #info::before{content:'';display:block;width:40px;height:4px;border-radius:4px;background:var(--bd);margin:0 auto 16px}
+ #info h3{font-size:20px}
+ #viewer.io #vbody{transform:translateY(-23%) scale(.5)}
+}
 #prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--ac);z-index:80;opacity:0;transition:width .5s var(--ez),opacity .4s;border-radius:0 3px 3px 0}
 #drop{position:fixed;inset:12px;border:2px dashed var(--ac);border-radius:28px;background:var(--acs);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:500;z-index:75;opacity:0;visibility:hidden;transform:scale(.98);transition:all .3s var(--ez);backdrop-filter:blur(4px);color:var(--tx)}
 #drop.show{opacity:1;visibility:visible;transform:none}
@@ -355,14 +421,15 @@ body.sel .gck{display:flex}
 <div id="viewer">
   <div id="vmain">
     <div id="vtop">
-      <button class="ib" id="bC"></button><span id="cnt"></span>
-      <button class="ib" id="bH" title="Sevimli"></button><button class="ib" id="bI"></button><button class="ib" id="bD"></button><button class="ib" id="bX"></button>
+      <button class="ib" id="bC"></button><span id="cnt"></span><div id="cap"></div>
+      <button class="ib" id="bI" title="Məlumat"></button><button class="ib" id="bH"></button><button class="ib" id="bD"></button><button class="ib" id="bX"></button>
     </div>
     <button class="nv" id="bPrev" style="left:16px"></button>
     <button class="nv" id="bNext" style="right:16px"></button>
-    <div id="cap"></div><div id="hp"></div>
+    <div id="hp"></div>
     <div id="vbody"></div>
     <div id="info"></div>
+    <div id="vbot"><div id="strip"><div id="sc"></div></div><div id="abar"><button class="ab" id="aS"></button><button class="ab" id="aH"></button><button class="ab" id="aD"></button><button class="ab" id="aX"></button></div></div>
   </div>
 </div>
 <div id="toast"></div>
@@ -690,12 +757,12 @@ async function thumb(t){
 let vtok=0;
 async function openView(i,dir){
   idx=i;const f=shown[i],tok=++vtok,isI=IMG.test(f.name);
-  $('viewer').classList.add('show');$('info').classList.remove('show');
+  $('viewer').classList.add('show');$('info').classList.remove('show');$('viewer').classList.remove('io');if(!dir)$('viewer').classList.remove('ui-off');zReset(true);$('info').innerHTML=IXB+'<h3>Məlumat</h3>';
   $('cnt').textContent=(i+1)+' / '+shown.length;$('cap').textContent=capOf(f);
   $('vbody').className='';$('vbody').innerHTML='<div class="spin"></div>';
   $('bPrev').style.visibility=i>0?'visible':'hidden';
   $('bNext').style.visibility=i<shown.length-1?'visible':'hidden';
-  syncHearts();
+  syncHearts();stripSync(!!dir);
   const bp=blobOf(f);bp.catch(()=>{});
   if(isI&&!cache[f.nodeId]){
     let u=turl[f.nodeId];
@@ -707,11 +774,11 @@ async function openView(i,dir){
   if(tok!==vtok)return;
   const u=furlOf(f.nodeId,b);
   $('vbody').className=dir>0?'inR':dir<0?'inL':'inP';
-  if(isI)$('vbody').innerHTML=`<img src="${u}">`;
+  if(isI)$('vbody').innerHTML=`<img src="${u}" draggable="false" alt="">`;
   else if(VID.test(f.name))$('vbody').innerHTML=`<video src="${u}" controls autoplay playsinline></video>`;
   else $('vbody').innerHTML=`<div style="text-align:center">${ic('file',64)}<p style="margin-top:12px">${f.name}</p><p style="font-size:13px;opacity:.6;margin-top:6px">Önizləmə yoxdur. Endir düyməsindən istifadə et.</p></div>`;
   info(f,b);ensureThumb(f,b);ensureMeta(f,b);
-  const nx=shown[i+1];if(nx&&IMG.test(nx.name))blobOf(nx).catch(()=>{});
+  [shown[i+1],shown[i-1],shown[i+2]].forEach(n=>{if(n&&IMG.test(n.name))blobOf(n).catch(()=>{})});
 }
 async function info(f,b){
   const A=f.attributes||{},fmtDT=ms=>new Date(ms).toLocaleString('az-AZ',{weekday:'long',year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'});
@@ -735,30 +802,200 @@ async function info(f,b){
     if(x.FocalLength)rows.push(['Fokus məsafəsi',x.FocalLength+' mm']);
   }
   if(shown[idx]!==f)return;
-  $('info').innerHTML='<h3>Məlumat</h3>'+rows.map(r=>`<div><small>${r[0]}</small>${r[1]}</div>`).join('');
+  $('info').innerHTML=IXB+'<h3>Məlumat</h3>'+rows.map(r=>`<div><small>${r[0]}</small>${r[1]}</div>`).join('');
   const cap=()=>{if(shown[idx]===f)$('cap').textContent=[f.name,tk?new Date(tk).toLocaleString('az-AZ',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'',pl].filter(Boolean).join(' · ')};
   cap();
   if(la!=null&&!pl){const p=await placeOf(la,lo);if(p){pl=p;const e=$('plc');if(e&&shown[idx]===f)e.textContent=p;cap()}else{const e=$('plc');if(e)e.textContent='Ad tapılmadı'}}
 }
 const go=d=>{const n=idx+d;if(n>=0&&n<shown.length)openView(n,d)};
 $('bPrev').onclick=()=>go(-1);$('bNext').onclick=()=>go(1);
-$('bI').onclick=()=>$('info').classList.toggle('show');
-$('bC').onclick=()=>{vtok++;$('viewer').classList.remove('show');if(favDirty&&cur===FAV){favDirty=false;render()}setTimeout(()=>{if(!$('viewer').classList.contains('show'))$('vbody').innerHTML=''},350)};
+const IXB='<button class="ib ix" title="Bağla">'+ic('x')+'</button>';
+$('bI').onclick=()=>{$('info').classList.toggle('show');$('viewer').classList.toggle('io',$('info').classList.contains('show'))};
+$('info').addEventListener('click',e=>{if(e.target.closest('.ix'))$('bI').click()});
+$('bC').onclick=()=>{vtok++;zReset(true);$('viewer').classList.remove('show');if(favDirty&&cur===FAV){favDirty=false;render()}setTimeout(()=>{if(!$('viewer').classList.contains('show'))$('vbody').innerHTML=''},350)};
 $('bD').onclick=async()=>{const f=shown[idx],a=document.createElement('a');a.href=URL.createObjectURL(await blobOf(f));a.download=f.name;a.click()};
 $('bX').onclick=async()=>{
   if(!await confirmDelete('Bu fayl silinsin?','<b>'+esc(shown[idx].name)+'</b> həmişəlik silinəcək. Bunu geri qaytarmaq olmaz.'))return;
   const f=shown[idx];await f.delete(true);gone.add(f.nodeId);delete cache[f.nodeId];
   $('bC').click();toast('Silindi');render();
 };
-let sx=0,lastTap=0,lastTouch=0;const vb=$('vbody');
-$('vmain').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;vb.style.transition='none'},{passive:true});
-$('vmain').addEventListener('touchmove',e=>{if(!$('info').classList.contains('show'))vb.style.transform=`translateX(${(e.touches[0].clientX-sx)*.45}px)`},{passive:true});
-$('vmain').addEventListener('touchend',e=>{vb.style.transition='';vb.style.transform='';const d=e.changedTouches[0].clientX-sx;lastTouch=Date.now();
-  if(Math.abs(d)<12&&e.target.tagName==='IMG'){const n=Date.now();if(n-lastTap<320){lastTap=0;likeView()}else lastTap=n}
-  if(Math.abs(d)>70&&!$('info').classList.contains('show'))go(d<0?1:-1)});
+// ===== Alt önizləmə lenti =====
+const sc=$('sc');let scIO=null,scOn=null;
+function stripBuild(){
+  sc._for=shown;sc._n=shown.length;scOn=null;
+  if(scIO)scIO.disconnect();
+  scIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){scIO.unobserve(en.target);stThumb(en.target)}}),{root:sc,rootMargin:'0px 320px'});
+  sc.innerHTML=shown.map((f,i)=>`<button class="st" data-i="${i}" aria-label="${esc(f.name)}"></button>`).join('');
+  [...sc.children].forEach(el=>scIO.observe(el));
+}
+async function stThumb(el){
+  const L=shown,f=L[+el.dataset.i];if(!f)return;
+  if(!IMG.test(f.name)){el.innerHTML=ic(VID.test(f.name)?'play':'file',22);return}
+  const id=f.nodeId;
+  const put=u=>{if(!el.isConnected||sc._for!==L||!u)return;const im=new Image();im.draggable=false;im.alt='';im.onload=()=>im.classList.add('ok');im.src=u;el.innerHTML='';el.appendChild(im)};
+  let u=turl[id];
+  if(!u){try{const tb=await tGet(id);if(tb)u=turl[id]=URL.createObjectURL(tb)}catch(e){}}
+  if(!u&&cache[id]){try{const tb=await makeThumb(cache[id]);if(tb){tSet(id,tb);u=turl[id]=URL.createObjectURL(tb)}}catch(e){}}
+  if(u)return put(u);
+  await enqueue('img',async()=>{
+    if(!el.isConnected||sc._for!==L)return;
+    try{const b=await blobOf(f);ensureThumb(f,b);const tb=await makeThumb(b);if(tb){tSet(id,tb);put(turl[id]=URL.createObjectURL(tb))}}catch(e){}
+  });
+}
+function stripSync(smooth){
+  if(sc._for!==shown||sc._n!==shown.length)stripBuild();
+  const el=sc.children[idx];if(!el)return;
+  if(scOn)scOn.classList.remove('on');
+  el.classList.add('on');scOn=el;
+  sc.scrollTo({left:el.offsetLeft-sc.clientWidth/2+el.offsetWidth/2,behavior:smooth?'smooth':'auto'});
+}
+// favorit işarəsi (lentdə qırmızı nöqtə)
+const _sh=syncHearts;
+syncHearts=function(){_sh();{const f=shown[idx];if(f&&$('aH'))$('aH').classList.toggle('on',isFav(f))}if(sc._for===shown)[...sc.children].forEach((c,i)=>{if(shown[i])c.classList.toggle('fv',isFav(shown[i]))})};
+sc.addEventListener('click',e=>{const b=e.target.closest('.st');if(!b)return;const n=+b.dataset.i;if(n!==idx)openView(n,n>idx?1:-1)});
+sc.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){sc.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+
+
+// ===== Alt əməliyyat paneli (Google Fotoğraflar tərzi) =====
+I.share='<circle cx="6" cy="12" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M8 11l8-4M8 13l8 4"/>';
+[['aS','share','Paylaş'],['aH','heart','Sevimli'],['aD','dl','Endir'],['aX','trash','Sil']].forEach(([id,n,t])=>$(id).innerHTML=ic(n)+'<span>'+t+'</span>');
+$('aD').onclick=()=>$('bD').click();
+$('aX').onclick=()=>$('bX').click();
+$('aH').onclick=()=>{
+  const f=shown[idx];if(!f)return;const was=isFav(f);$('bH').click();
+  if(!was){const h=$('hp');h.classList.remove('go');void h.offsetWidth;h.classList.add('go')}
+};
+$('aS').onclick=async()=>{
+  const f=shown[idx];if(!f)return;
+  try{
+    const b=await blobOf(f),file=new File([b],f.name,{type:b.type||mimeOf(f.name)||'application/octet-stream'});
+    if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file]});
+    else toast('Bu cihazda paylaşma dəstəklənmir');
+  }catch(e){if(e&&e.name!=='AbortError')toast('Paylaşmaq alınmadı')}
+};
+// məlumat panelini aşağı çəkib bağlamaq
+{const el=$('info');let st=null;
+ el.addEventListener('touchstart',e=>{if(!el.classList.contains('show')||matchMedia('(min-width:800px)').matches)return;st={y:e.touches[0].clientY,d:0}},{passive:true});
+ el.addEventListener('touchmove',e=>{if(!st)return;const d=e.touches[0].clientY-st.y;if(el.scrollTop>0||d<=0){st.d=0;el.style.transform='';return}st.d=d;el.style.transition='none';el.style.transform=`translateY(${d}px)`},{passive:true});
+ el.addEventListener('touchend',()=>{if(!st)return;const d=st.d;st=null;el.style.transition='';el.style.transform='';if(d>90)$('bI').click()});
+}
+
+// ===== Jestlər: toxunuş = interfeysi gizlət/göstər, iki toxunuş = bəyən, çimdik = böyüt =====
+const vb=$('vbody'),vw=$('viewer');
+let Z=1,TX=0,TY=0;
+const curImg=()=>vb.querySelector('img:not(.vlq)');
+function zApply(anim){
+  const im=curImg();if(!im)return;
+  im.style.transition=anim?'transform .32s var(--ez)':'none';
+  im.style.transform=Z===1&&!TX&&!TY?'':`translate(${TX}px,${TY}px) scale(${Z})`;
+  vb.classList.toggle('zm',Z>1.01);
+}
+function zClamp(){
+  const im=curImg();if(!im||Z<=1){TX=TY=0;return}
+  const r=vb.getBoundingClientRect(),w=im.offsetWidth*Z,h=im.offsetHeight*Z;
+  const mx=Math.max(0,(w-r.width)/2),my=Math.max(0,(h-r.height)/2);
+  TX=Math.min(mx,Math.max(-mx,TX));TY=Math.min(my,Math.max(-my,TY));
+}
+function zReset(anim){Z=1;TX=TY=0;vb.classList.remove('zm','pn');const im=curImg();if(im)zApply(anim)}
+// verilmiş nöqtə (cx,cy) sabit qalacaq şəkildə miqyası dəyiş
+function zAt(nz,cx,cy,z0=Z,tx0=TX,ty0=TY){
+  nz=Math.min(6,Math.max(1,nz));
+  const r=vb.getBoundingClientRect(),ox=cx-(r.left+r.width/2),oy=cy-(r.top+r.height/2);
+  const px=(ox-tx0)/z0,py=(oy-ty0)/z0;
+  Z=nz;TX=ox-px*nz;TY=oy-py*nz;
+}
+const pts=new Map();
+let g=null,tapT=0,tapX=0,tapY=0,tapTimer=0;
+const dist=()=>{const [a,b]=[...pts.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
+const mid=()=>{const [a,b]=[...pts.values()];return{x:(a.x+b.x)/2,y:(a.y+b.y)/2}};
+function uiToggle(){
+  if($('info').classList.contains('show')){$('bI').click();return}
+  vw.classList.toggle('ui-off');
+}
+vb.addEventListener('pointerdown',e=>{
+  if(e.target.tagName==='VIDEO'&&e.offsetY>e.target.clientHeight-70)return; // video idarəetmə paneli
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  try{vb.setPointerCapture(e.pointerId)}catch(_){}
+  if(pts.size===2){const m=mid();g={t:'pinch',d0:dist(),z0:Z,tx0:TX,ty0:TY,m0:m,moved:true}}
+  else if(pts.size===1){g={t:'p',x0:e.clientX,y0:e.clientY,tx0:TX,ty0:TY,time:Date.now(),moved:false,mouse:e.pointerType==='mouse'};vb.style.transition='none'}
+});
+vb.addEventListener('pointermove',e=>{
+  if(!pts.has(e.pointerId)||!g)return;
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(g.t==='pinch'&&pts.size>=2){
+    const m=mid();zAt(g.z0*dist()/g.d0,g.m0.x,g.m0.y,g.z0,g.tx0,g.ty0);
+    TX+=m.x-g.m0.x;TY+=m.y-g.m0.y;zApply(false);return;
+  }
+  if(pts.size!==1)return;
+  const dx=e.clientX-g.x0,dy=e.clientY-g.y0;
+  if(!g.moved&&Math.hypot(dx,dy)<9)return;
+  g.moved=true;
+  if(Z>1.01){ // böyüdülmüş vəziyyətdə sürüşdür
+    g.t='pan';TX=g.tx0+dx;TY=g.ty0+dy;vb.classList.add('pn');zApply(false);return;
+  }
+  if(g.mouse)return;
+  if(g.t==='p')g.t=Math.abs(dx)>Math.abs(dy)?'sx':'sy';
+  if(g.t==='sx')vb.style.transform=`translateX(${dx*.5}px)`;
+  else if(g.t==='sy'){
+    if(dy<0)vb.style.transform=`translateY(${dy*.35}px)`;
+    else{
+      vb.style.transform=`translateY(${dy*.7}px) scale(${1-Math.min(dy,400)/1800})`;
+      if(!$('info').classList.contains('show')){vw.classList.add('drag');vw.style.opacity=1-Math.min(dy/380,.8)}
+    }
+  }
+});
+function pEnd(e){
+  if(!pts.has(e.pointerId))return;
+  pts.delete(e.pointerId);
+  try{vb.releasePointerCapture(e.pointerId)}catch(_){}
+  if(!g)return;
+  if(g.t==='pinch'){
+    if(pts.size===1){const [p]=[...pts.values()];g={t:'pan',x0:p.x,y0:p.y,tx0:TX,ty0:TY,moved:true}}
+    if(Z<1.08){zReset(true)}else{zClamp();zApply(true)}
+    if(pts.size===0)g=null;return;
+  }
+  if(pts.size)return;
+  const gg=g;g=null;
+  vb.style.transition='';vb.style.transform='';vb.classList.remove('pn');
+  vw.style.opacity='';vw.classList.remove('drag');
+  const dx=e.clientX-gg.x0,dy=e.clientY-gg.y0,dt=Date.now()-(gg.time||0);
+  if(gg.t==='pan'){zClamp();zApply(true);return}
+  if(gg.t==='sx'){if(Math.abs(dx)>70||(Math.abs(dx)>34&&dt<260))go(dx<0?1:-1);return}
+  if(gg.t==='sy'){
+    const op=$('info').classList.contains('show'),fast=dt<240;
+    if(dy<-60||(dy<-28&&fast)){if(!op)$('bI').click()}
+    else if(dy>110||(dy>50&&fast)){if(op)$('bI').click();else $('bC').click()}
+    return;
+  }
+  if(e.type==='pointercancel'||gg.moved)return;
+  // ----- toxunuş
+  const now=Date.now();
+  if(now-tapT<300&&Math.hypot(e.clientX-tapX,e.clientY-tapY)<40){
+    clearTimeout(tapTimer);tapT=0;
+    if(Z>1.01)zReset(true);
+    else if(e.target.tagName==='IMG'&&!e.target.classList.contains('vlq')){zAt(2.6,e.clientX,e.clientY);zClamp();zApply(true)}
+    return;
+  }
+  tapT=now;tapX=e.clientX;tapY=e.clientY;
+  clearTimeout(tapTimer);tapTimer=setTimeout(()=>{tapT=0;uiToggle()},290);
+}
+vb.addEventListener('pointerup',pEnd);vb.addEventListener('pointercancel',pEnd);
+vb.addEventListener('wheel',e=>{
+  if(!curImg())return;e.preventDefault();
+  zAt(Z*Math.exp(-e.deltaY*(e.ctrlKey?.01:.0018)),e.clientX,e.clientY);
+  if(Z<1.02){zReset(false)}else{zClamp();zApply(false)}
+},{passive:false});
 document.addEventListener('keydown',e=>{
-  if(!$('viewer').classList.contains('show'))return;
-  if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1);if(e.key==='Escape')$('bC').click();
+  if(!vw.classList.contains('show'))return;
+  if(e.key==='ArrowLeft')go(-1);
+  else if(e.key==='ArrowRight')go(1);
+  else if(e.key==='Home'&&idx>0)openView(0,-1);
+  else if(e.key==='End'&&idx<shown.length-1)openView(shown.length-1,1);
+  else if(e.key==='+'||e.key==='='){const r=vb.getBoundingClientRect();zAt(Z*1.4,r.left+r.width/2,r.top+r.height/2);zClamp();zApply(true)}
+  else if(e.key==='-'){const r=vb.getBoundingClientRect();zAt(Z/1.4,r.left+r.width/2,r.top+r.height/2);if(Z<1.05)zReset(true);else{zClamp();zApply(true)}}
+  else if(e.key==='0')zReset(true);
+  else if(e.key==='i'||e.key==='I')$('bI').click();
+  else if(e.key==='Escape'){if(Z>1.01)zReset(true);else if($('info').classList.contains('show'))$('bI').click();else $('bC').click()}
 });
 
 // Sıralama
@@ -853,7 +1090,6 @@ function likeView(){
   const h=$('hp');h.classList.remove('go');void h.offsetWidth;h.classList.add('go');
 }
 $('bH').onclick=()=>{const f=shown[idx];if(f)toggleFav(f)};
-$('vbody').addEventListener('dblclick',e=>{if(Date.now()-lastTouch<700)return;if(e.target.tagName==='IMG')likeView()});
 
 // ----- seçim rejimi
 let selMode=false;const picked=new Map();
